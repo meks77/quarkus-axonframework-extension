@@ -13,8 +13,8 @@
     <packaging>pom</packaging>
     <modules>
         <module>axon-server</module>
-<!--        TODO: find(Class<T> entityClass, Object primaryKey, LockModeType lockMode) was removed but used by AxonFramework -->
-<!--        <module>jpa-eventstore</module>-->
+<!--        TODO: jakarta.persistence.EntityManagerFactory.createEntityManager() was removed but used by AxonFramework -->
+        <module>jpa-eventstore</module>
     </modules>
 
 
