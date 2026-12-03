@@ -59,6 +59,11 @@ public class InMemorySnapshottingTest {
      * -> issue command, that publishes 2 more events
      * -> issue command, that publishes 1 more events
      * => snapshot containing the effective entity after the first 3 events is created
+     *
+     * Snapshots will be stored/returned eventually, i.e. everything is asynchronous there is no guarantee
+     * that a snapshot will be returned immediately after the policy triggers creation. We use awaitility
+     * to wait a certain time for a snapshot to be returned. For the test that asserts that no snapshot is
+     * available, we wait a defined time upfront that should steer clear of race conditions.
      */
 
     @Test

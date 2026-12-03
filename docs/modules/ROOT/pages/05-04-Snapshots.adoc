@@ -34,10 +34,8 @@ For other event stores, please provide a configuration by implementing the `Snap
 
 [CAUTION]
 ====
-Please note that it is strongly recommended to keep the snapshots in the same store as the events.
-Providing a separate store for the snapshots requires two round trips to build an entity (fetching the snapshot from the
-snapshot store, then fetching the remaining events from the event store).
-This can cause performance impacts, and building the entity from events only might be faster that using the snapshotting feature.
+Please note that Axoniq recommends to keep the snapshots in the same store as the events.
+While it is possible to provide a separate store for the snapshots, it can be a performance impact (See https://docs.axoniq.io/axon-framework-reference/5.4/snapshotting/#_snapshot_storage[Axon framework documentation on snapshots]) as two round trips are required for building an entity (fetching the snapshot from the snapshot store, then fetching the remaining events from the event store).
 ====
 
 '''
