@@ -4,7 +4,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 import org.axonframework.eventsourcing.configuration.EventSourcingConfigurer;
-import org.axonframework.extension.metrics.micrometer.MetricsConfigurationEnhancer;
+import org.axonframework.extension.metrics.micrometer.MicrometerMetricsConfiguration;
 
 import at.meks.quarkiverse.axon.runtime.customizations.AxonMetricsConfigurer;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -21,9 +21,10 @@ public class MicrometerMetricsConfigurer implements AxonMetricsConfigurer {
     @Override
     public void configure(EventSourcingConfigurer configurer) {
         if (metricsConfiguration.enabled()) {
-            MetricsConfigurationEnhancer metricsEnhancer = new MetricsConfigurationEnhancer(meterRegistry,
-                    metricsConfiguration.useDimensions());
-            configurer.componentRegistry(cr -> cr.registerEnhancer(metricsEnhancer));
+            configurer.componentRegistry(
+                    cr -> cr.registerComponent(MicrometerMetricsConfiguration.class,
+                            c -> new MicrometerMetricsConfiguration(meterRegistry,
+                                    metricsConfiguration.useDimensions())));
         }
     }
 }
